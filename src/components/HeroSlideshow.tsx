@@ -42,7 +42,7 @@ function SlideArtwork({
           alt={copy.title}
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="ken-burns-slow absolute inset-0 h-full w-full object-cover"
         />
       )}
 
@@ -271,10 +271,13 @@ export function HeroSlideshow({
       aria-label={t.slideshow.ariaLabel}
     >
       <div
-        className="overflow-hidden rounded-2xl border p-5 shadow-xs transition-colors sm:p-7"
+        className={`overflow-hidden rounded-2xl border p-5 transition-all duration-300 sm:p-7 ${
+          isCurrentSlideActive && isPlaying ? 'player-glow-active' : 'shadow-xs'
+        }`}
         style={{
           backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-hairline)',
+          borderColor:
+            isCurrentSlideActive && isPlaying ? 'var(--accent-primary)' : 'var(--border-hairline)',
         }}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -317,7 +320,7 @@ export function HeroSlideshow({
                   <button
                     type="button"
                     onClick={handlePrimaryPlay}
-                    className="inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
+                    className="inline-flex cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold shadow-sm transition-transform duration-150 hover:scale-[1.02] hover:opacity-95 active:scale-[0.98]"
                     style={{
                       backgroundColor: 'var(--accent-primary)',
                       color: 'var(--accent-primary-fg)',

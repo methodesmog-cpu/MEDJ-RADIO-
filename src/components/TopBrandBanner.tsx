@@ -45,13 +45,18 @@ export function TopBrandBanner() {
           />
         )}
 
-        {/* High-Contrast Studio Gradient Scrim */}
+        {/* High-Contrast Studio Gradient Scrim + Ambient Accent Aura */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(105deg, rgba(7, 11, 18, 0.90) 0%, rgba(7, 11, 18, 0.70) 50%, rgba(7, 11, 18, 0.88) 100%)',
+              'linear-gradient(105deg, rgba(7, 11, 18, 0.90) 0%, rgba(7, 11, 18, 0.68) 50%, rgba(7, 11, 18, 0.88) 100%)',
           }}
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -top-20 start-10 h-64 w-64 rounded-full opacity-25 blur-3xl"
+          style={{ backgroundColor: 'var(--accent-primary)' }}
           aria-hidden="true"
         />
 

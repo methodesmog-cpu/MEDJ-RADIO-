@@ -29,7 +29,7 @@ interface StationExplorerProps {
 
 const REGION_IDS = ['all', 'arab', 'europe', 'americas', 'asia'] as const;
 const GROUP_ORDER: StationGroup[] = ['dz-national', 'dz-regional', 'arab', 'intl'];
-const PAGE_SIZE = 36;
+const PAGE_SIZE = 120;
 
 function inferGroup(station: RadioStation): StationGroup {
   if (station.group) return station.group;
@@ -269,7 +269,7 @@ export function StationExplorer({
             <button
               type="button"
               onClick={handleRandomPlay}
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors"
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2.5 text-xs font-semibold transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
               style={{
                 backgroundColor: 'var(--bg-subtle)',
                 borderColor: 'var(--border-hairline)',
@@ -334,7 +334,7 @@ export function StationExplorer({
                     key={country.code}
                     type="button"
                     onClick={() => handleCountryClick(country.code)}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-transform duration-150 hover:-translate-y-0.5"
                     style={{
                       backgroundColor: isSelected ? 'var(--accent-primary)' : 'var(--bg-subtle)',
                       borderColor: isSelected ? 'var(--accent-primary)' : 'var(--border-hairline)',

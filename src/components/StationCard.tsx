@@ -39,7 +39,9 @@ export function StationCard({
           onSelect(station);
         }
       }}
-      className="group relative flex cursor-pointer flex-col justify-between rounded-xl border p-4 transition-all duration-150 hover:-translate-y-0.5 hover:shadow-sm"
+      className={`station-card-fx group relative flex cursor-pointer flex-col justify-between rounded-xl border p-4 ${
+        isCurrent ? 'station-card-active' : ''
+      }`}
       style={{
         backgroundColor: isCurrent ? 'var(--accent-soft)' : 'var(--bg-surface)',
         borderColor: isCurrent ? 'var(--accent-primary)' : 'var(--border-hairline)',
@@ -48,10 +50,10 @@ export function StationCard({
       {/* Top Row: Cover + Title + Favorite */}
       <div className="flex items-start gap-3.5">
         <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border text-xl"
+          className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border text-xl transition-transform duration-200 group-hover:scale-105"
           style={{
             backgroundColor: 'var(--bg-subtle)',
-            borderColor: 'var(--border-hairline)',
+            borderColor: isCurrent ? 'var(--accent-primary)' : 'var(--border-hairline)',
           }}
         >
           {station.favicon && !imgError ? (
@@ -96,7 +98,7 @@ export function StationCard({
             onToggleFavorite(station);
           }}
           aria-label={isFavorite ? t.explorer.removeFavorite : t.explorer.addFavorite}
-          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors"
+          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-transform duration-150 hover:scale-110 active:scale-95"
           style={{
             color: isFavorite ? '#e11d48' : 'var(--text-muted)',
           }}
@@ -105,7 +107,7 @@ export function StationCard({
         </button>
       </div>
 
-      {/* Bottom Row: Clean Unboxed Metadata + Play Button */}
+      {/* Bottom Row: Clean Unboxed Metadata + Live Equalizer + Play Button */}
       <div
         className="mt-4 flex items-center justify-between gap-3 border-t pt-3"
         style={{ borderColor: 'var(--border-hairline)' }}
@@ -114,6 +116,20 @@ export function StationCard({
           className="flex min-w-0 items-center gap-1.5 text-xs"
           style={{ color: 'var(--text-muted)' }}
         >
+          {isCurrent && isPlaying && (
+            <span className="me-1 flex h-3.5 items-end gap-0.5" aria-hidden="true">
+              {[0, 0.2, 0.35].map((delay, i) => (
+                <span
+                  key={i}
+                  className="eq-bar h-3.5 w-0.5 rounded-full"
+                  style={{
+                    backgroundColor: 'var(--accent-primary)',
+                    animationDelay: `${delay}s`,
+                  }}
+                />
+              ))}
+            </span>
+          )}
           <span className="truncate">{primaryTag}</span>
           <span aria-hidden="true">·</span>
           <span className="shrink-0 font-mono">{station.codec}</span>
@@ -129,7 +145,7 @@ export function StationCard({
 
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:scale-105"
           style={{
             backgroundColor:
               isCurrent && isPlaying ? 'var(--accent-primary)' : 'var(--bg-subtle)',

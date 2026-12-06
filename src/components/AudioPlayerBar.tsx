@@ -69,38 +69,49 @@ export function AudioPlayerBar({
   return (
     <div className="fixed inset-x-0 bottom-3 z-50 px-3 sm:bottom-4 sm:px-6">
       <div
-        className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 rounded-2xl border px-3.5 shadow-lg backdrop-blur-md transition-colors sm:h-[72px] sm:gap-5 sm:px-5"
+        className={`mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 rounded-2xl border px-3.5 shadow-lg backdrop-blur-md transition-all duration-200 sm:h-[72px] sm:gap-5 sm:px-5 ${
+          status === 'playing' ? 'player-glow-active' : ''
+        }`}
         style={{
           backgroundColor: 'color-mix(in srgb, var(--bg-surface) 92%, transparent)',
-          borderColor: 'var(--border-hairline)',
+          borderColor: status === 'playing' ? 'var(--accent-primary)' : 'var(--border-hairline)',
         }}
       >
         {/* Station Info */}
         <div className="flex min-w-0 flex-1 items-center gap-3">
-          <div
-            className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border text-lg"
-            style={{
-              backgroundColor: 'var(--bg-subtle)',
-              borderColor: 'var(--border-hairline)',
-            }}
-          >
-            {station ? (
-              station.favicon ? (
-                <img
-                  src={station.favicon}
-                  alt={station.name}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
-              ) : (
-                <span aria-hidden="true">{getCountryFlag(station.countryCode)}</span>
-              )
-            ) : (
-              <Radio className="h-5 w-5" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+          <div className="relative shrink-0">
+            {status === 'playing' && (
+              <span
+                aria-hidden="true"
+                className="live-wave-ring pointer-events-none absolute inset-0 rounded-xl border-2"
+                style={{ borderColor: 'var(--accent-primary)' }}
+              />
             )}
+            <div
+              className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border text-lg"
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                borderColor: status === 'playing' ? 'var(--accent-primary)' : 'var(--border-hairline)',
+              }}
+            >
+              {station ? (
+                station.favicon ? (
+                  <img
+                    src={station.favicon}
+                    alt={station.name}
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                ) : (
+                  <span aria-hidden="true">{getCountryFlag(station.countryCode)}</span>
+                )
+              ) : (
+                <Radio className="h-5 w-5" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+              )}
+            </div>
           </div>
 
           <div className="min-w-0 flex-1">
@@ -163,7 +174,7 @@ export function AudioPlayerBar({
             onClick={onTogglePlay}
             disabled={!station}
             aria-label={status === 'playing' ? t.player.pause : t.player.play}
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl transition-transform duration-150 hover:scale-105 hover:opacity-95 active:scale-95 disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:scale-100"
             style={{
               backgroundColor: 'var(--accent-primary)',
               color: 'var(--accent-primary-fg)',
