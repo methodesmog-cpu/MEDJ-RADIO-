@@ -1,0 +1,6 @@
+{
+  "name": "MEDJ-RADIO — بن مجغاية محمد",
+  "description": "MEDJ-RADIO — منصة بث إذاعي عالمية للاستماع إلى الإذاعات الجزائرية والعربية والعالمية مباشرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
