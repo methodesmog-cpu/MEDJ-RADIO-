@@ -37,7 +37,7 @@ export function TopBrandBanner() {
         {/* Attractive Studio Banner Photography */}
         {!imgError && (
           <img
-            src="/src/assets/images/radio_header_banner_1796547784789.jpg"
+            src="./src/assets/images/radio_header_banner_1796547784789.jpg"
             alt="MEDJ-RADIO Broadcast Studio Banner"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}

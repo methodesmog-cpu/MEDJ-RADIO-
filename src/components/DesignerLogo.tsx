@@ -4,7 +4,7 @@ interface DesignerLogoProps {
   size?: 'sm' | 'lg';
 }
 
-const GLOBE_SRC = '/src/assets/images/earth_globe_logo_1796548290635.jpg';
+const GLOBE_SRC = './src/assets/images/earth_globe_logo_1796548290635.jpg';
 
 function GlobeFallbackSvg() {
   return (

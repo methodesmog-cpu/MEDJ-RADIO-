@@ -55,7 +55,7 @@ export function Header({
       {/* Subtle Atmospheric Header Banner Texture */}
       {!bgError && (
         <img
-          src="/src/assets/images/radio_header_banner_1796547784789.jpg"
+          src="./src/assets/images/radio_header_banner_1796547784789.jpg"
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"

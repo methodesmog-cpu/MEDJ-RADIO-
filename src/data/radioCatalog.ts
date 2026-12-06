@@ -871,7 +871,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     accentHex: '#0F766E',
     accentSecondaryHex: '#059669',
     motif: 'maghreb',
-    imageUrl: '/src/assets/images/algiers_mediterranean_radio_1796547345816.jpg',
+    imageUrl: './src/assets/images/algiers_mediterranean_radio_1796547345816.jpg',
     station: CURATED_STATIONS.find((s) => s.id === 'dz-chaine3')!,
     copy: {
       ar: {
@@ -906,7 +906,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     accentHex: '#0F766E',
     accentSecondaryHex: '#0EA5E9',
     motif: 'vinyl',
-    imageUrl: '/src/assets/images/paris_broadcast_studio_1796547345572.jpg',
+    imageUrl: './src/assets/images/paris_broadcast_studio_1796547345572.jpg',
     station: CURATED_STATIONS.find((s) => s.id === 'curated-fip')!,
     copy: {
       ar: {
@@ -941,7 +941,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     accentHex: '#0369A1',
     accentSecondaryHex: '#0D9488',
     motif: 'waves',
-    imageUrl: '/src/assets/images/paris_broadcast_studio_1796547345572.jpg',
+    imageUrl: './src/assets/images/paris_broadcast_studio_1796547345572.jpg',
     station: CURATED_STATIONS.find((s) => s.id === 'arab-mcd')!,
     copy: {
       ar: {
@@ -976,7 +976,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     accentHex: '#B45309',
     accentSecondaryHex: '#D97706',
     motif: 'aurora',
-    imageUrl: '/src/assets/images/zurich_jazz_lounge_1796547346345.jpg',
+    imageUrl: './src/assets/images/zurich_jazz_lounge_1796547346345.jpg',
     station: CURATED_STATIONS.find((s) => s.id === 'curated-swiss-jazz')!,
     copy: {
       ar: {
@@ -1011,7 +1011,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     accentHex: '#1D4ED8',
     accentSecondaryHex: '#0284C7',
     motif: 'skyline',
-    imageUrl: '/src/assets/images/london_skyline_twilight_1796547346245.jpg',
+    imageUrl: './src/assets/images/london_skyline_twilight_1796547346245.jpg',
     station: CURATED_STATIONS.find((s) => s.id === 'curated-bbc-world')!,
     copy: {
       ar: {
@@ -1046,7 +1046,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     accentHex: '#334155',
     accentSecondaryHex: '#0284C7',
     motif: 'classical',
-    imageUrl: '/src/assets/images/geneva_concert_hall_1796547347171.jpg',
+    imageUrl: './src/assets/images/geneva_concert_hall_1796547347171.jpg',
     station: CURATED_STATIONS.find((s) => s.id === 'curated-swiss-classic')!,
     copy: {
       ar: {
@@ -1081,7 +1081,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     accentHex: '#4338CA',
     accentSecondaryHex: '#0EA5E9',
     motif: 'tokyo',
-    imageUrl: '/src/assets/images/tokyo_night_headphones_1796547346768.jpg',
+    imageUrl: './src/assets/images/tokyo_night_headphones_1796547346768.jpg',
     station: CURATED_STATIONS.find((s) => s.id === 'curated-jpop-sakura')!,
     copy: {
       ar: {
