@@ -4,11 +4,13 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSlideshow } from './components/HeroSlideshow';
 import { MovingTicker } from './components/MovingTicker';
+import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 import { ExplorerTab, StationExplorer } from './components/StationExplorer';
 import { ThemeLanguageStrip } from './components/ThemeLanguageStrip';
 import { TopBrandBanner } from './components/TopBrandBanner';
 import { CURATED_STATIONS } from './data/radioCatalog';
 import { APP_THEMES, ThemeId } from './data/themes';
+import { usePWAInstall } from './hooks/usePWAInstall';
 import { LANGUAGES, LangCode, TRANSLATIONS } from './i18n/translations';
 import { fetchStationsByCountry, searchGlobalStations } from './services/radioApi';
 import { RadioStation } from './types/radio';
@@ -70,6 +72,35 @@ export default function App() {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const t = TRANSLATIONS[lang];
+
+  const { isInstallable, isInstalled, isIOS, isMobile, install } = usePWAInstall();
+  const [showInstallModal, setShowInstallModal] = useState(false);
+
+  useEffect(() => {
+    if (isInstalled || !isMobile) return;
+    try {
+      if (sessionStorage.getItem('medj_pwa_prompt_dismissed') === '1') {
+        return;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    const timer = window.setTimeout(() => {
+      setShowInstallModal(true);
+    }, 850);
+
+    return () => window.clearTimeout(timer);
+  }, [isInstalled, isMobile]);
+
+  const handleCloseInstallModal = useCallback(() => {
+    setShowInstallModal(false);
+    try {
+      sessionStorage.setItem('medj_pwa_prompt_dismissed', '1');
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -294,6 +325,8 @@ export default function App() {
           lang={lang}
           onSelectLang={setLang}
           t={t}
+          canShowInstall={!isInstalled}
+          onOpenInstall={() => setShowInstallModal(true)}
         />
 
         <HeroSlideshow
@@ -345,6 +378,15 @@ export default function App() {
         }}
         onToggleMute={() => setIsMuted((prev) => !prev)}
         onToggleFavorite={() => currentStation && handleToggleFavorite(currentStation)}
+      />
+
+      <PWAInstallPrompt
+        t={t}
+        isOpen={showInstallModal && !isInstalled}
+        isInstallable={isInstallable}
+        isIOS={isIOS}
+        onInstall={install}
+        onClose={handleCloseInstallModal}
       />
 
       <audio ref={audioRef} preload="none" />

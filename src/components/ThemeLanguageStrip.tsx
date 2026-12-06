@@ -2,6 +2,7 @@ import {
   Coffee,
   Compass,
   Crown,
+  Download,
   Flame,
   Gem,
   Globe,
@@ -22,6 +23,8 @@ interface ThemeLanguageStripProps {
   lang: LangCode;
   onSelectLang: (lang: LangCode) => void;
   t: TranslationBundle;
+  canShowInstall?: boolean;
+  onOpenInstall?: () => void;
 }
 
 function ThemeIcon({ id }: { id: ThemeId }) {
@@ -57,6 +60,8 @@ export function ThemeLanguageStrip({
   lang,
   onSelectLang,
   t,
+  canShowInstall = false,
+  onOpenInstall,
 }: ThemeLanguageStripProps) {
   return (
     <section
@@ -147,6 +152,21 @@ export function ThemeLanguageStrip({
               );
             })}
           </div>
+
+          {canShowInstall && onOpenInstall && (
+            <button
+              type="button"
+              onClick={onOpenInstall}
+              className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold shadow-xs transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
+              style={{
+                backgroundColor: 'var(--accent-primary)',
+                color: 'var(--accent-primary-fg)',
+              }}
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.pwa.installButton}</span>
+            </button>
+          )}
         </div>
       </div>
     </section>

@@ -110,6 +110,19 @@ export interface TranslationBundle {
     intl: string;
     groupedToggle: string;
   };
+  pwa: {
+    installButton: string;
+    modalTitle: string;
+    modalSubtitle: string;
+    installNowBtn: string;
+    guideTitle: string;
+    androidTab: string;
+    iosTab: string;
+    androidSteps: string[];
+    iosSteps: string[];
+    laterBtn: string;
+    closeAria: string;
+  };
 }
 
 export const TRANSLATIONS: Record<LangCode, TranslationBundle> = {
@@ -266,6 +279,27 @@ export const TRANSLATIONS: Record<LangCode, TranslationBundle> = {
       intl: 'الإذاعات العالمية والمحطات الدولية',
       groupedToggle: 'ترتيب حسب الفئات',
     },
+    pwa: {
+      installButton: 'تثبيت التطبيق',
+      modalTitle: 'ثبّت تطبيق MEDJ-RADIO على هاتفك',
+      modalSubtitle: 'أضف الإذاعة إلى شاشتك الرئيسية للوصول السريع والاستماع مباشرة في وضع التطبيق الكامل.',
+      installNowBtn: 'تثبيت التطبيق الآن',
+      guideTitle: 'طريقة التثبيت خطوة بخطوة:',
+      androidTab: 'أندرويد (Chrome)',
+      iosTab: 'آيفون (Safari)',
+      androidSteps: [
+        'اضغط على زر القائمة (⋮) أعلى يسار أو يمين المتصفح.',
+        'اختر «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».',
+        'اضغط على «تثبيت» لتظهر أيقونة MEDJ-RADIO على هاتفك.',
+      ],
+      iosSteps: [
+        'اضغط على زر «مشاركة» (Share) في شريط سفاري السفلي.',
+        'مرّر للأسفل واختر «إضافة إلى الشاشة الرئيسية».',
+        'اضغط على «إضافة» أعلى الشاشة لتثبيت التطبيق.',
+      ],
+      laterBtn: 'لاحقاً',
+      closeAria: 'إغلاق نافذة التثبيت',
+    },
   },
 
   fr: {
@@ -420,6 +454,27 @@ export const TRANSLATIONS: Record<LangCode, TranslationBundle> = {
       arab: 'Radios du Monde Arabe & Internationales Arabes',
       intl: 'Radios Internationales & Mondiales',
       groupedToggle: 'Affichage organisé',
+    },
+    pwa: {
+      installButton: "Installer l'app",
+      modalTitle: 'Installer MEDJ-RADIO sur votre téléphone',
+      modalSubtitle: "Ajoutez la radio sur votre écran d'accueil pour un accès direct en un geste, comme une vraie application.",
+      installNowBtn: 'Installer maintenant',
+      guideTitle: 'Marche à suivre sur téléphone :',
+      androidTab: 'Android (Chrome)',
+      iosTab: 'iPhone / iPad (Safari)',
+      androidSteps: [
+        'Appuyez sur le menu (⋮) en haut à droite de votre navigateur.',
+        "Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+        'Confirmez en appuyant sur « Installer ».',
+      ],
+      iosSteps: [
+        'Appuyez sur le bouton « Partager » (icône carré avec flèche) en bas de Safari.',
+        "Faites défiler vers le bas et touchez « Sur l'écran d'accueil ».",
+        'Appuyez sur « Ajouter » en haut à droite pour terminer.',
+      ],
+      laterBtn: 'Plus tard',
+      closeAria: "Fermer la fenêtre d'installation",
     },
   },
 
@@ -576,6 +631,27 @@ export const TRANSLATIONS: Record<LangCode, TranslationBundle> = {
       intl: 'International & Global Stations',
       groupedToggle: 'Organized by group',
     },
+    pwa: {
+      installButton: 'Install App',
+      modalTitle: 'Install MEDJ-RADIO on Your Phone',
+      modalSubtitle: 'Add the radio to your home screen for instant one-tap listening in a clean standalone app view.',
+      installNowBtn: 'Install App Now',
+      guideTitle: 'How to install on your phone:',
+      androidTab: 'Android (Chrome)',
+      iosTab: 'iPhone / iPad (Safari)',
+      androidSteps: [
+        'Tap the browser menu (⋮) at the top corner.',
+        'Select "Install app" or "Add to Home screen".',
+        'Tap "Install" to place MEDJ-RADIO on your home screen.',
+      ],
+      iosSteps: [
+        'Tap the Share button at the bottom of Safari.',
+        'Scroll down and tap "Add to Home Screen".',
+        'Tap "Add" in the top corner to finish.',
+      ],
+      laterBtn: 'Later',
+      closeAria: 'Close installation dialog',
+    },
   },
 
   es: {
@@ -730,6 +806,27 @@ export const TRANSLATIONS: Record<LangCode, TranslationBundle> = {
       arab: 'Emisoras del Mundo Árabe',
       intl: 'Emisoras Internacionales',
       groupedToggle: 'Vista organizada',
+    },
+    pwa: {
+      installButton: 'Instalar app',
+      modalTitle: 'Instalar MEDJ-RADIO en tu teléfono',
+      modalSubtitle: 'Añade la radio a tu pantalla de inicio para escuchar al instante como una aplicación nativa.',
+      installNowBtn: 'Instalar ahora',
+      guideTitle: 'Cómo instalar en tu teléfono:',
+      androidTab: 'Android (Chrome)',
+      iosTab: 'iPhone / iPad (Safari)',
+      androidSteps: [
+        'Toca el menú (⋮) en la esquina superior del navegador.',
+        'Selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».',
+        'Pulsa «Instalar» para añadir MEDJ-RADIO a tu móvil.',
+      ],
+      iosSteps: [
+        'Pulsa el botón «Compartir» en la barra inferior de Safari.',
+        'Desliza hacia abajo y toca «Añadir a pantalla de inicio».',
+        'Toca «Añadir» arriba a la derecha para finalizar.',
+      ],
+      laterBtn: 'Más tarde',
+      closeAria: 'Cerrar ventana de instalación',
     },
   },
 };
